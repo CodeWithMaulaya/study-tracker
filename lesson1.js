@@ -1,8 +1,6 @@
-function addSession(total, minutes) {
+function addSession(total, minutes){
   return total + minutes
 }
-
-
 
 
 function toHours(minutes){
@@ -38,3 +36,9 @@ const weekTotal = totalMinutes(sessions);
 
 console.log(`Studied: ${toHours(weekTotal)} Hours`)
 console.log(goalStatus(weekTotal, 180))
+
+
+const sessionArr = [{course: "CSC 331", minutes: 30}, {course: "MTH 311", minutes: 80}, {course: "ITC 301", minutes: 50}]
+for(const sess of sessionArr){
+    console.log(`${sess.course}: ${sess.minutes} Minutes`)
+}
