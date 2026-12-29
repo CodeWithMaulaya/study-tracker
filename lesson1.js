@@ -2,9 +2,7 @@ function addSession(total, minutes) {
   return total + minutes
 }
 
-let total = 0;
-    total = addSession(total, 45);
-    total = addSession(total, 75);
+
 
 
 function toHours(minutes){
@@ -16,13 +14,6 @@ function remaining(total, goal){
 }
 
 
-const studied = toHours(total);
-const left = remaining(total, 180);
-
-console.log(`Studied: ${studied} Hours`);
-console.log(`Left: ${left} Minutes`);
-
-
 function goalStatus(total, goal){
     if(total === goal){
         return "Goal reached";
@@ -32,6 +23,18 @@ function goalStatus(total, goal){
         return "Keep going";
     }
 }
-console.log(goalStatus(120, 180));
-console.log(goalStatus(180, 180));
-console.log(goalStatus(200, 180));
+
+
+function totalMinutes(sessions){
+    let total = 0 ;
+
+    for(const session of sessions){
+        total = addSession(total, session);
+    }
+    return total;
+}
+const sessions = [45, 75, 30, 60];
+const weekTotal = totalMinutes(sessions);
+
+console.log(`Studied: ${toHours(weekTotal)} Hours`)
+console.log(goalStatus(weekTotal, 180))
