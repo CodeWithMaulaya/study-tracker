@@ -31,12 +31,16 @@ function totalMinutes(sessions){
     }
     return total;
 }
-const sessions = [{course: "CSC 331", minutes: 30}, {course: "MTH 311", minutes: 80}, {course: "ITC 301", minutes: 50}]
+const sessions = [{course: "CSC 331", minutes: 30}, {course: "MTH 311", minutes: 80}, {course: "ITC 301", minutes: 50}, {course: "CSC 331", minutes: 40}]
 const weekTotal = totalMinutes(sessions);
 
 console.log(`Studied: ${toHours(weekTotal).toFixed(1)} Hours`)
 console.log(goalStatus(weekTotal, 180))
-console.log(`Left: ${remaining(weekTotal, 180)} Minutes`);
+
+if(weekTotal < 180){
+    console.log(`Left: ${remaining(weekTotal, 180)} Minutes`);
+}
+
 
 
 
