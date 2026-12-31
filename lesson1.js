@@ -61,9 +61,17 @@ console.log(courseMinutes(sessions, "ITC 301"));
 console.log(courseMinutes(sessions, "ABC 100")); 
 
 for(const sess of sessions){
-    console.log(`${sess.course}: ${sess.minutes} Minutes`)
+    console.log(`${sess.course}: ${sess.minutes} Minutes`);
 }
 
+
+const longSessions = sessions.filter(session => session.minutes >= 50);
+for(const longS of longSessions){
+    console.log(`${longS.course}: ${longS.minutes} Minutes`);
+}
+
+const courses = sessions.map( session => session.course);
+console.log(courses);
 
 
 
