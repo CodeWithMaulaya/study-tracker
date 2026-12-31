@@ -75,3 +75,5 @@ console.log(courses);
 
 
 
+const longCourses = sessions.filter(session => session.minutes >= 50).map(session => session.course);
+console.log(longCourses);
