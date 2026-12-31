@@ -1,4 +1,5 @@
 const totalText = document.querySelector("#total");
+const list = document.querySelector("#list");
 
 
 function totalMinutes(sessions){
@@ -10,13 +11,24 @@ function totalMinutes(sessions){
     return total;
 }
 
+function showSessions(){
+    list.textContent = "";
+
+    for(const session of sessions){
+        const li = document.createElement('li');
+        li.textContent =`${session.course}: ${session.minutes} Minutes`
+        list.appendChild(li);
+    }
+   
+    
+}
+
+
 const sessions = [{course: "MTH 202", minutes: 50}, {course: "MTH 788", minutes: 90}, {course: "CSC 112", minutes: 70}];
 
 function showTotal(){
     totalText.textContent = `Total: ${totalMinutes(sessions)} Minutes`;
 }
-
-showTotal();
 
 
 
@@ -32,6 +44,11 @@ form.addEventListener("submit", (event) => {
   sessions.push({course: courseName, minutes: Number(courseMinutes)})
 
   showTotal();
+  showSessions();
 });
+
+
+showSessions();
+showTotal();
 
  
